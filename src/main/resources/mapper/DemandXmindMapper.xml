@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.software.PBL_Management_System.mapper.DemandXmindMapper">
+
+    <insert id="insertDemandXmind" parameterType="edu.software.PBL_Management_System.dto.DemandXmindDTO">
+        INSERT INTO demand_mindmaps (demand_id, description, mindmap, created_at, updated_at)
+        VALUES (#{demandId}, #{description}, #{mindmap}, NOW(), NOW())
+    </insert>
+
+</mapper>

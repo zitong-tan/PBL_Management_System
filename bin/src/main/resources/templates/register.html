@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>用户注册</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #f4f4f4;
+      }
+      form {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 300px;
+      }
+      input[type="text"],
+      input[type="password"],
+      input[type="email"],
+      input[type="submit"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        box-sizing: border-box;
+      }
+      input[type="submit"] {
+        background-color: #28a745;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+      }
+      input[type="submit"]:hover {
+        background-color: #218838;
+      }
+      .alert {
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+      }
+      .alert-error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      .login-link {
+        text-align: center;
+        margin-top: 15px;
+      }
+      .login-link a {
+        color: #007bff;
+        text-decoration: none;
+      }
+      .login-link a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <form th:action="@{/register}" method="post">
+      <h2>用户注册</h2>
+      <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+      <label for="username">用户名:</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="请输入用户名"
+        required
+      />
+
+      <label for="email">邮箱:</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="请输入邮箱"
+        required
+      />
+
+      <label for="password">密码:</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="请输入密码"
+        required
+      />
+
+      <label for="confirmPassword">确认密码:</label>
+      <input
+        type="password"
+        id="confirmPassword"
+        name="confirmPassword"
+        placeholder="请再次输入密码"
+        required
+      />
+
+      <input type="submit" value="注册" />
+
+      <div class="login-link">
+        已有账号？<a th:href="@{/login}">立即登录</a>
+      </div>
+    </form>
+  </body>
+</html>

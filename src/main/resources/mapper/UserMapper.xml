@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.software.PBL_Management_System.mapper.UserMapper">
+    <!-- UserMapper.xml 修复版本 -->
+
+    <!-- 根据邮箱或手机号和密码查询用户 -->
+    <select id="findByEmailOrPhone" resultType="edu.software.PBL_Management_System.entity.User">
+        SELECT * FROM user WHERE (email = #{account} OR phone = #{account}) AND password = #{password}
+    </select>
+
+    <!-- 修复：检查账号是否存在，返回 boolean -->
+    <select id="accountExist" resultType="boolean">
+        SELECT COUNT(*) > 0 FROM user WHERE email = #{account} OR phone = #{account}
+    </select>
+
+    <!-- 或者新增一个方法：根据账号查询用户（不需要密码） -->
+    <select id="findUserByAccount" resultType="edu.software.PBL_Management_System.entity.User">
+        SELECT * FROM user WHERE email = #{account} OR phone = #{account} LIMIT 1
+    </select>
+    <insert id="insert" parameterType="edu.software.PBL_Management_System.entity.User">
+        INSERT INTO user (email, password, username,userType)
+        VALUES (
+                   #{email},
+                   #{password},
+                   #{username},
+                #{usertype}
+               )
+    </insert>
+
+</mapper>
